@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this version of the proof software. The listed contributor organized the project. See the README for the full contribution and AI disclosure."
+title: "Pyramid Nim on odd widths"
+authors:
+  - family-names: "Мельников"
+    given-names: "Семён"
+    alias: "JoYfanCode"
+    website: "https://github.com/JoYfanCode"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/JoYfanCode/pyramid-nim-lean"
+url: "https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.0"
+abstract: "A Lean 4 formalization of the Grundy value of the bottom h rows of a Pyramid Nim board of odd width, the unique winning opening on a full board and a general parity lemma. AI systems produced the mathematical arguments, code and exposition under human project direction."
+keywords:
+  - combinatorial game theory
+  - Pyramid Nim
+  - Sprague-Grundy theory
+  - formal verification
+  - Lean 4

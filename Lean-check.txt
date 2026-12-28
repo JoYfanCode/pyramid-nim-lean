@@ -1,0 +1,24 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+lean -t0 -j1 Pyranim.lean
+Exit status 0
+SHA256 149327fa031837bcb64aebbfa04858661b9eef0d88367f3bfa06af5826a97b6f
+Normalized original prefix SHA256 40bc9e063c6b4012e376433b446fb752a755391ce7f19ced05009c5352c422e7
+No external libraries. Only Init is imported.
+
+'C2.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.paired_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairing.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Truncated.odd_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.move_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.graph_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.full_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.truncated_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'oddPyranim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.winning_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.unique_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.graph_opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.arbitrary_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.top_wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.begin_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
