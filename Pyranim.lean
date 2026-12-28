@@ -1,17 +1,17 @@
 import Init
 
 /-!
-# Pyranim on an odd number of tiers
-Statement from OEIS A403522, using the interval formulation of the game.
-Every full pyramid with 2*k+1 tiers has Sprague-Grundy value 1.
-For paired boards without duplicates, Pairing.exact_value computes the value
-as the parity of the number of maximal intervals of odd length.
-The Pyramid namespace below is copied unchanged from Questions.lean.
-Run with Lean 4.19.0 using lean Pyranim.lean
+# Pyramid Nim on odd widths
+The interval model follows OEIS A403522. See Paths for the graph formulation.
+With n odd, keeping the bottom h rows gives Sprague-Grundy value h mod 2.
+On a paired board without duplicate chips, Pairing.exact_value computes
+the value from the parity of the number of maximal intervals of odd length.
+The proof is self-contained and imports only Init.
+Check with Lean 4.19.0 using lean -t0 -j1 Pyranim.lean
 -/
 namespace Pyramid
 
--- OEIS A403522. Фишки представлены отрезками [i,j] с 1 ≤ i ≤ j ≤ n.
+-- A chip is an interval [i,j] with 1 ≤ i ≤ j ≤ n. Singletons form the base.
 abbrev Chip := Nat × Nat
 abbrev Board := List Chip
 
@@ -19,22 +19,22 @@ def full (n : Nat) : Board :=
   (List.range n).flatMap fun i =>
     (List.range (n-i)).map fun d => (i+1, i+1+d)
 
--- Ход разрешён, когда над фишкой не более одной прямой соседки.
+-- A present chip is playable when at most one of its two parents is present.
 def free (p : Board) (c : Chip) : Bool :=
   !(p.contains (c.1-1,c.2) && p.contains (c.1,c.2+1))
 
 def remove (p : Board) (c : Chip) : Board :=
   p.filter fun x => !(decide (x.1 ≤ c.1 ∧ c.2 ≤ x.2))
 
--- Ищем наименьшее отсутствующее число. В списке длины k
--- среди чисел от 0 до k есть хотя бы одно отсутствующее.
+-- Find the least excluded natural number. Every list of length k
+-- omits at least one of the k+1 numbers from 0 through k.
 def scan (xs : List Nat) (i : Nat) : Nat → Nat
   | 0 => i
   | t+1 => if i ∈ xs then scan xs (i+1) t else i
 def mex (xs : List Nat) := scan xs 0 (xs.length+2)
 
--- Каждый ход снимает как минимум выбранную фишку, поэтому длины
--- начального списка достаточно для всех ветвей дерева игры.
+-- Each move deletes at least the chosen chip. The initial board size
+-- therefore bounds the length of every branch of the game tree.
 def grundy : Nat → Board → Nat
   | 0, _ => 0
   | t+1, p => mex ((p.filter (free p)).map fun c => grundy t (remove p c))
@@ -52,7 +52,7 @@ theorem lower (xs : List Nat) (t i : Nat) : i ≤ scan xs i t := by
       omega
     · exact Nat.le_refl _
 
--- Достаточно найти ход в ноль и исключить все ходы в единицу.
+-- The value is 1 exactly when some option has value 0 and none has value 1.
 theorem criterion (xs : List Nat) : mex xs = 1 ↔ 0 ∈ xs ∧ 1 ∉ xs := by
   unfold mex
   by_cases a : 0 ∈ xs
@@ -468,10 +468,10 @@ end C2
 
 
 /-!
-# Значение парных позиций
-В парной позиции ход, снимающий один максимальный отрезок нечётной
-длины, сохраняет парность. Все остальные ходы допускают два ответа.
-Индукция по числу фишек не требует формулы для чётности позиции.
+# Grundy values of paired positions
+Deleting a maximal interval of odd length preserves pairing. Every other
+legal move admits two replies that restore pairing. Induction on the number
+of chips first gives the bound G ≤ 1 and then the exact parity formula.
 -/
 namespace Pairing
 open Pyramid
@@ -736,7 +736,7 @@ end Pairing
 
 
 /-!
-Taking exactly the bottom h tiers. For any odd n the resulting
+Keep the bottom h rows of a pyramid of odd width n. The resulting
 position has Grundy value h mod 2. This is the odd-width part of
 Conjecture 1 in Curran, Gray, Locke and Low, Pyramid Nim (2022).
 -/
@@ -1084,8 +1084,8 @@ theorem graph_options {n v : Nat} {p : Board} (hp : Ideal n p) :
     obtain ⟨c,hc,hf,rfl⟩ := (move_iff hp).mp hq
     exact ⟨c,hc,hf,he⟩
 
--- Characterize a Grundy function directly by path moves, without any fuel
--- parameter or assumptions about how vertices are enumerated.
+-- Characterize the Grundy function using path moves alone, independently
+-- of any recursion bound or choice of vertex enumeration.
 def GraphGrundy (n : Nat) (f : Board → Nat) : Prop :=
   ∀ p : Board, Ideal n p →
     (∀ q, GraphMove p q → f p ≠ f q) ∧
@@ -1142,9 +1142,9 @@ theorem oddPyranim (k : Nat) : Pyramid.value (2*k+1) = 1 := Pairing.solved k
 
 
 /-!
-Reviewer checks for the odd-width result.
-These are corollaries of the original proof. No added hypotheses about game values.
-The name "marked" means an inclusion-maximal chip of odd length.
+# Winning moves and partial top rows
+These corollaries use the same game and add no assumptions about its values.
+A marked chip is an inclusion-maximal interval of odd length.
 -/
 
 namespace Review

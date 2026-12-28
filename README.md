@@ -1,7 +1,7 @@
 # Pyramid Nim on odd widths
 
-**Project organizer and maintainer** &nbsp; Семён Мельников ([JoYfanCode](https://github.com/JoYfanCode))<br>
-**Version 1.0.0** &nbsp; 28 December 2026 &nbsp; | &nbsp; Lean 4.19.0 &nbsp; | &nbsp; Research materials for review
+**Project organizer and maintainer** &nbsp; Semen Melnikov ([JoYfanCode](https://github.com/JoYfanCode))<br>
+**Version 1.0.1** &nbsp; 28 December 2026 &nbsp; | &nbsp; Lean 4.19.0 &nbsp; | &nbsp; Research materials for review
 
 [Read the proof (PDF)](Pyramid-Nim.pdf) &nbsp; | &nbsp; [Lean source](Pyranim.lean) &nbsp; | &nbsp; [Reproduce the checks](#verification) &nbsp; | &nbsp; [Contact](#contact)
 
@@ -9,7 +9,7 @@
 
 The proof uses adjacent pairs of chips. It also covers positions with a partially filled top row. The [formal theorem for graph moves](Pyranim.lean#L1128) quantifies over every admissible width and height.
 
-> **Status and AI disclosure.** Семён Мельников initiated the project, proposed a parallel search and authorized this release. AI systems found and assembled the mathematical arguments and produced the Lean formalization, test program and exposition. The Lean kernel checked the formal statements. Independent human peer review is pending. This release makes no claim of historical priority.
+> **Status and AI disclosure.** Semen Melnikov initiated the project, proposed a parallel search and authorized this release. AI systems found and assembled the mathematical arguments and produced the Lean formalization, test program and exposition. The Lean kernel checked the formal statements. Independent human peer review is pending. This release makes no claim of historical priority.
 
 ## Results and context
 
@@ -63,13 +63,13 @@ The Lean file uses a case analysis for the two replies and first establishes tha
 | Partial top row | Review.arbitrary_top, Review.top_wins |
 | Strategy invariant | Review.begin_game, Review.restore |
 
-Run [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0) from the directory containing the source. The file imports only `Init` and requires no mathlib installation. The name `Questions.lean` in the header records where the original definitions came from. All of them are included here.
+Run [Lean 4.19.0](https://github.com/leanprover/lean4/releases/tag/v4.19.0) from the directory containing the source. The file imports only `Init` and requires no mathlib installation.
 
 ~~~text
 lean -t0 -j1 Pyranim.lean
 ~~~
 
-Compare the exit status and the axiom lists to [Lean-check.txt](Lean-check.txt). The 17 printed axiom reports use only `propext`, `Classical.choice` and `Quot.sound`. The source up to the Review supplement is the original proof. The log records the hashes of both the original and the extended file.
+Compare the exit status and the axiom lists to [Lean-check.txt](Lean-check.txt). The 17 printed axiom reports use only `propext`, `Classical.choice` and `Quot.sound`. The log includes the SHA-256 digest of the complete Lean source. The [first release](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.0) contains the same definitions, theorem statements and proofs. Version 1.0.1 uses English comments and the project organizer’s preferred spelling in Latin script.
 
 An optional [independent finite test](enumerate_boards.py) uses only Python 3.10+ and can be run with the following command.
 
@@ -85,16 +85,16 @@ The original 2022 paper already proved that the first player can win on a full b
 
 ## Contributions and use of AI
 
-- **Семён Мельников (JoYfanCode)** initiated the investigation, chose the multi-agent strategy, requested formal verification and authorized publication. The citation metadata identifies the organizer of this research software.
+- **Semen Melnikov (JoYfanCode)** initiated the investigation, chose the multi-agent strategy, requested formal verification and authorized publication. The citation metadata identifies the organizer of this research software.
 - **AI-assisted research.** Eight GPT-6.3 Astra Persistent sessions worked on this game within a four-topic project. AI agents developed the paired-position argument and the replies to unmarked moves. An AI coordinator combined the results, formalized the extension to truncated boards and verified the graph formulation. Further AI-assisted work produced the Review section, the shorter proof, the numerical checks and the release materials. The sessions exchanged ideas.
 - **Checks.** Lean verified the formal development. The optional Python program checks finite instances separately. Neither check establishes novelty or replaces a human assessment of the mathematical model.
 
 ## Citation
 
-Семён Мельников (JoYfanCode), *Pyramid Nim on odd widths*, version 1.0.0, research software and proof notes, 28 December 2026. [Versioned release](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.0). Machine-readable metadata is available in [CITATION.cff](CITATION.cff). Please preserve the contribution statement when describing this work.
+Semen Melnikov (JoYfanCode), *Pyramid Nim on odd widths*, version 1.0.1, research software and proof notes, 28 December 2026. [Versioned release](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.1). Machine-readable metadata is available in [CITATION.cff](CITATION.cff). Please preserve the contribution statement when describing this work.
 
 ## Contact
 
-For correspondence, contact Семён Мельников at <joyfan2003@gmail.com>. For public corrections, earlier references or questions about the rules, please use [GitHub Issues](https://github.com/JoYfanCode/pyramid-nim-lean/issues).
+For correspondence, contact Semen Melnikov at <joyfan2003@gmail.com>. For public corrections, earlier references or questions about the rules, please use [GitHub Issues](https://github.com/JoYfanCode/pyramid-nim-lean/issues).
 
 The release contains [SHA-256 checksums](SHA256SUMS) for its source files and proof note.

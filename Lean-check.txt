@@ -1,8 +1,7 @@
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
 lean -t0 -j1 Pyranim.lean
 Exit status 0
-SHA256 149327fa031837bcb64aebbfa04858661b9eef0d88367f3bfa06af5826a97b6f
-Normalized original prefix SHA256 40bc9e063c6b4012e376433b446fb752a755391ce7f19ced05009c5352c422e7
+SHA256 ad0cd59aef82d8de9057ee0e50577ee3df7ee2baec6999c8f983b91ba218d574
 No external libraries. Only Init is imported.
 
 'C2.fork' depends on axioms: [propext, Classical.choice, Quot.sound]
