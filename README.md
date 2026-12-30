@@ -1,7 +1,7 @@
 # Pyramid Nim on odd widths
 
 **Project organizer and maintainer** &nbsp; Semen Melnikov ([JoYfanCode](https://github.com/JoYfanCode))<br>
-**Version 1.0.1** &nbsp; 28 December 2026 &nbsp; | &nbsp; Lean 4.19.0 &nbsp; | &nbsp; Research materials for review
+**Version 1.0.2** &nbsp; 30 December 2026 &nbsp; | &nbsp; Lean 4.19.0 &nbsp; | &nbsp; Research materials for review
 
 [Read the proof (PDF)](Pyramid-Nim.pdf) &nbsp; | &nbsp; [Lean source](Pyranim.lean) &nbsp; | &nbsp; [Reproduce the checks](#verification) &nbsp; | &nbsp; [Contact](#contact)
 
@@ -91,10 +91,20 @@ The original 2022 paper already proved that the first player can win on a full b
 
 ## Citation
 
-Semen Melnikov (JoYfanCode), *Pyramid Nim on odd widths*, version 1.0.1, research software and proof notes, 28 December 2026. [Versioned release](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.1). Machine-readable metadata is available in [CITATION.cff](CITATION.cff). Please preserve the contribution statement when describing this work.
+Semen Melnikov (JoYfanCode), *Pyramid Nim on odd widths*, version 1.0.2, research software and proof notes, 30 December 2026. [Versioned release](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.2). Machine-readable metadata is available in [CITATION.cff](CITATION.cff). Please preserve the contribution statement when describing this work.
 
 ## Contact
 
 For correspondence, contact Semen Melnikov at <joyfan2003@gmail.com>. For public corrections, earlier references or questions about the rules, please use [GitHub Issues](https://github.com/JoYfanCode/pyramid-nim-lean/issues).
 
 The release contains [SHA-256 checksums](SHA256SUMS) for its source files and proof note.
+
+## Licenses
+
+Copyright (c) 2026 Semen Melnikov, where applicable.
+
+- The Lean and Python code, scripts and build configuration are covered by the [MIT License](LICENSE).
+- The research notes, figures, documentation and any accompanying LaTeX sources are covered by [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([license text](LICENSES/CC-BY-4.0.txt)). Please credit Semen Melnikov as project organizer, link to this repository and the license, and indicate any changes.
+- These terms apply to the project's own materials. Third-party works retain their respective licenses.
+
+The software version 1.0.2 adds licenses and updates the citation metadata and checksums. The proofs and PDF files are byte-for-byte identical to those in [version 1.0.1](https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.1). The proof note retains its original date.

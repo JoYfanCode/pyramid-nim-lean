@@ -7,11 +7,12 @@ authors:
     given-names: "Semen"
     alias: "JoYfanCode"
     website: "https://github.com/JoYfanCode"
-version: "1.0.1"
-date-released: "2026-12-28"
+version: "1.0.2"
+license: "MIT"
+date-released: "2026-12-30"
 repository-code: "https://github.com/JoYfanCode/pyramid-nim-lean"
-url: "https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.1"
-abstract: "A Lean 4 formalization of the Grundy value of the bottom h rows of a Pyramid Nim board of odd width, the unique winning opening on a full board and a general parity lemma. AI systems produced the mathematical arguments, code and exposition under human project direction."
+url: "https://github.com/JoYfanCode/pyramid-nim-lean/releases/tag/v1.0.2"
+abstract: "A Lean 4 formalization of the Grundy value of the bottom h rows of a Pyramid Nim board of odd width, the unique winning opening on a full board and a general parity lemma. AI systems produced the mathematical arguments, code and exposition under human project direction. Code is licensed under MIT. Research notes, figures and documentation are licensed under CC BY 4.0."
 keywords:
   - combinatorial game theory
   - Pyramid Nim
