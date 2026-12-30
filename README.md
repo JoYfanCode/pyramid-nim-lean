@@ -1,5 +1,7 @@
 # Pyramid Nim on odd widths
 
+[![DOI](https://zenodo.org/badge/1514589230.svg)](https://doi.org/10.5281/zenodo.25792332)
+
 **Project organizer and maintainer** &nbsp; Semen Melnikov ([JoYfanCode](https://github.com/JoYfanCode))<br>
 **Version 1.0.2** &nbsp; 30 December 2026 &nbsp; | &nbsp; Lean 4.19.0 &nbsp; | &nbsp; Research materials for review
 
@@ -98,6 +100,8 @@ Semen Melnikov (JoYfanCode), *Pyramid Nim on odd widths*, version 1.0.2, researc
 For correspondence, contact Semen Melnikov at <joyfan2003@gmail.com>. For public corrections, earlier references or questions about the rules, please use [GitHub Issues](https://github.com/JoYfanCode/pyramid-nim-lean/issues).
 
 The release contains [SHA-256 checksums](SHA256SUMS) for its source files and proof note.
+
+Cite v1.0.2 using [10.5281/zenodo.25792333](https://doi.org/10.5281/zenodo.25792333). The [project DOI](https://doi.org/10.5281/zenodo.25792332) resolves to the latest archived version.
 
 ## Licenses
 
